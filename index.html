@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Player - Rádio| Playlist Mobile</title>
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+   
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Player - Rádio| Playlist Mobile">
+    <meta property="og:description" content="Ouça nossa playlist com os melhores hits!">
+    <meta property="og:url" content="https://ouroverdefm.com.br/player/">
+    <meta property="og:site_name" content="Ouro Verde FM 105,5 Curitiba-PR">
+    <meta property="article:publisher" content="https://pt-br.facebook.com/ouroverdefmeasy/">
+    <meta property="og:image" content="https://ouroverdefm.com.br/wp-content/uploads/2024/03/og-1024x387.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FFFFFF;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Botão voltar */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #83B04B;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 20px;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .back-button:hover {
+            background-color: #6a8f3a;
+        }
+
+        /* Grid responsivo */
+        .player-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .playlist-section {
+            flex: 1.5;
+            min-width: 250px;
+        }
+        .player-section {
+            flex: 1;
+            min-width: 280px;
+            background: #212121;
+            border-radius: 24px;
+            padding: 20px;
+            color: white;
+        }
+
+        /* Títulos */
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #4D6827;
+            border-bottom: 3px solid #4D6827;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .player-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #83B04B;
+            margin-bottom: 15px;
+            border-left: 4px solid #83B04B;
+            padding-left: 12px;
+        }
+
+        /* Filtro por período */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #333;
+        }
+        .filter-btn.active {
+            background: #83B04B;
+            color: white;
+        }
+
+        /* Playlist itens (touch-friendly) */
+        .playlist-container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+            gap: 12px;
+        }
+        .playlist-item:active {
+            background-color: #e9f5e0;
+        }
+        .playlist-item.active {
+            background: #e9f5e0;
+            border-left: 4px solid #83B04B;
+        }
+        .song-info {
+            flex: 1;
+        }
+        .song-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #222;
+        }
+        .song-artist {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 2px;
+        }
+        .play-indicator {
+            color: #83B04B;
+            font-size: 1.2rem;
+        }
+
+        /* Player area */
+        .now-playing {
+            text-align: center;
+            margin: 20px 0;
+            background: #2c2c2c;
+            border-radius: 20px;
+            padding: 16px;
+        }
+        .now-playing h4 {
+            font-size: 0.8rem;
+            color: #aaa;
+            letter-spacing: 1px;
+        }
+        .current-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 8px 0 4px;
+            color: #fff;
+        }
+        .current-artist {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+        }
+        .control-btn {
+            background: #83B04B;
+            border: none;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.1s, background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+        .control-btn:active {
+            transform: scale(0.96);
+            background: #6a8f3a;
+        }
+        .shazam-btn {
+            display: block;
+            background: #0088FF;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 20px 0;
+            transition: background 0.2s;
+        }
+        .shazam-btn:active {
+            background: #0066cc;
+        }
+        .comercial-box {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+        }
+        .comercial-box h3 {
+            font-size: 1rem;
+            color: #83B04B;
+            margin-bottom: 8px;
+        }
+        .comercial-box p {
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        /* Rodapé social */
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        .frequency {
+            font-weight: 600;
+            color: #4D6827;
+        }
+        .social-icons {
+            display: flex;
+            gap: 12px;
+        }
+        .social-icon {
+            background: #323232;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+        .social-icon:active {
+            background: #83B04B;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 16px;
+            }
+            .player-grid {
+                flex-direction: column;
+            }
+            .control-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 22px;
+            }
+            .playlist-item {
+                padding: 12px;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Mensagem de erro/loading */
+        .loading-msg {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Botão voltar (link externo) -->
+        
+        </a>
+
+        <div class="player-grid">
+            <!-- Coluna da playlist -->
+            <div class="playlist-section">
+                <div class="section-title">🎵 Nossa Playlist</div>
+                <!-- Filtro por período -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-period="todos">Todos</button>
+                    <button class="filter-btn" data-period="manha">Manhã</button>
+                    <button class="filter-btn" data-period="tarde">Tarde</button>
+                    <button class="filter-btn" data-period="noite">Noite</button>
+                </div>
+                <div id="playlistContainer" class="playlist-container">
+                    <div class="loading-msg">Carregando músicas...</div>
+                </div>
+            </div>
+
+            <!-- Coluna do player -->
+            <div class="player-section">
+                <div class="player-title">📻 AO VIVO</div>
+                <div class="now-playing">
+                    <h4>Tocando agora</h4>
+                    <div class="current-title" id="currentTitle">Selecione uma música</div>
+                    <div class="current-artist" id="currentArtist">-</div>
+                </div>
+                <audio id="audioPlayer" preload="metadata"></audio>
+                <div class="player-controls">
+                    <button class="control-btn" id="prevBtn" aria-label="Anterior">⏮</button>
+                    <button class="control-btn" id="playPauseBtn" aria-label="Play/Pause">▶</button>
+                    <button class="control-btn" id="nextBtn" aria-label="Próxima">⏭</button>
+                </div>
+              
+                </a>
+                <div class="comercial-box">
+                    <h3>Comercial</h3>
+                    <p><strong>São José dos Campos</strong><br>Telefone: (12) 3921-1234</p>
+                </div>
+            </div>
+        </div>
+
+      
+
+    <script>
+        // ---------- PLAYLIST (adicione suas músicas aqui) ----------
+        const fullPlaylist = [
+            { id: 1, title: "Flavio Venturini Feat Jota Quest", artist: "Flavio Venturini & Jota Quest", src: "9Flavio_Venturini_Flavio_Venturini_Feat_Jota_muzzik.m4a", periodo: "manha" },
+            { id: 2, title: "A Francesa", artist: "Claudio Zolly", src: "AFrancesa_Francesa_muzzik.m4a", periodo: "manha" },
+            { id: 3, title: "Janaína", artist: "Biquine Cavadão", src: "Biquini_Cavad_o_Jana_na_muzzik.m4a", periodo: "tarde" },
+            { id: 4, title: "Faz uma Loucura Por Mim", artist: "Alcione", src: "Alcione_Faz_Uma_Loucura_Por_Mim_muzzik.m4a", periodo: "noite" },
+            { id: 5, title: "Amiga Da Minha Mulher", artist: "Seu Jorge", src: "Amiga_Da_Minha_Mulher_Seu_Jorge_muzzik.m4a", periodo: "tarde" },
+            { id: 6, title: "Torn", artist: "Natalie Imbruglia", src: "Natalie_Imbruglia_Torn_muzzik.m4a", periodo: "noite" }
+        ];
+        // -----------------------------------------------------------
+
+        let currentFilter = "todos";
+        let filteredPlaylist = [...fullPlaylist];
+        let currentIndex = 0;
+        let isPlaying = false;
+        const audio = document.getElementById('audioPlayer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const currentTitleSpan = document.getElementById('currentTitle');
+        const currentArtistSpan = document.getElementById('currentArtist');
+        const playlistContainer = document.getElementById('playlistContainer');
+
+        // Aplicar filtro e atualizar a exibição
+        function applyFilter() {
+            if (currentFilter === "todos") {
+                filteredPlaylist = [...fullPlaylist];
+            } else {
+                filteredPlaylist = fullPlaylist.filter(song => song.periodo === currentFilter);
+            }
+            // Se a playlist filtrada estiver vazia, mostra mensagem
+            if (filteredPlaylist.length === 0) {
+                playlistContainer.innerHTML = '<div class="loading-msg">Nenhuma música neste período</div>';
+                return;
+            }
+            // Verifica se o índice atual está dentro da nova lista
+            if (currentIndex >= filteredPlaylist.length) currentIndex = 0;
+            renderPlaylist();
+            // Atualiza a exibição da música atual se ela estiver dentro do filtro
+            const currentSong = filteredPlaylist[currentIndex];
+            if (currentSong) {
+                currentTitleSpan.textContent = currentSong.title;
+                currentArtistSpan.textContent = currentSong.artist;
+                // Se o áudio já tiver uma src diferente, recarrega apenas se necessário
+                if (audio.src !== currentSong.src) {
+                    audio.src = currentSong.src;
+                    if (isPlaying) {
+                        audio.load();
+                        audio.play().catch(e => console.log("Reprodução automática bloqueada, aguarde interação"));
+                    }
+                }
+            } else {
+                currentTitleSpan.textContent = "Nenhuma música";
+                currentArtistSpan.textContent = "-";
+            }
+        }
+
+        // Renderiza a playlist com base na lista filtrada
+        function renderPlaylist() {
+            if (!playlistContainer) return;
+            playlistContainer.innerHTML = '';
+            filteredPlaylist.forEach((song, idx) => {
+                const item = document.createElement('div');
+                item.className = 'playlist-item' + (idx === currentIndex ? ' active' : '');
+                item.innerHTML = `
+                    <div class="song-info">
+                        <div class="song-title">${escapeHtml(song.title)}</div>
+                        <div class="song-artist">${escapeHtml(song.artist)}</div>
+                    </div>
+                    ${idx === currentIndex && isPlaying ? '<div class="play-indicator">🔊</div>' : ''}
+                `;
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    playSongAtIndex(idx);
+                });
+                playlistContainer.appendChild(item);
+            });
+        }
+
+        // Toca a música pelo índice na lista filtrada
+        function playSongAtIndex(index) {
+            if (index < 0) index = 0;
+            if (index >= filteredPlaylist.length) index = 0;
+            currentIndex = index;
+            const song = filteredPlaylist[currentIndex];
+            if (!song) return;
+            audio.src = song.src;
+            currentTitleSpan.textContent = song.title;
+            currentArtistSpan.textContent = song.artist;
+            audio.load();
+            // No mobile, a reprodução precisa ser iniciada por interação do usuário
+            audio.play().then(() => {
+                isPlaying = true;
+                updatePlayPauseButton();
+                renderPlaylist();
+            }).catch(err => {
+                console.warn("Reprodução falhou:", err);
+                isPlaying = false;
+                updatePlayPauseButton();
+                renderPlaylist();
+            });
+        }
+
+        function togglePlayPause() {
+            if (filteredPlaylist.length === 0) return;
+            if (audio.paused || audio.src === '') {
+                if (audio.src === '') {
+                    playSongAtIndex(currentIndex);
+                } else {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        updatePlayPauseButton();
+                        renderPlaylist();
+                    }).catch(e => console.log("erro ao play", e));
+                }
+            } else {
+                audio.pause();
+                isPlaying = false;
+                updatePlayPauseButton();
+                renderPlaylist();
+            }
+        }
+
+        function updatePlayPauseButton() {
+            if (isPlaying) {
+                playPauseBtn.innerHTML = '⏸';
+                playPauseBtn.setAttribute('aria-label', 'Pausar');
+            } else {
+                playPauseBtn.innerHTML = '▶';
+                playPauseBtn.setAttribute('aria-label', 'Tocar');
+            }
+        }
+
+        function nextSong() {
+            if (filteredPlaylist.length === 0) return;
+            let nextIdx = currentIndex + 1;
+            if (nextIdx >= filteredPlaylist.length) nextIdx = 0;
+            playSongAtIndex(nextIdx);
+        }
+
+        function prevSong() {
+            if (filteredPlaylist.length === 0) return;
+            let prevIdx = currentIndex - 1;
+            if (prevIdx < 0) prevIdx = filteredPlaylist.length - 1;
+            playSongAtIndex(prevIdx);
+        }
+
+        // Eventos de áudio
+        audio.addEventListener('ended', () => {
+            nextSong();
+        });
+        audio.addEventListener('play', () => {
+            isPlaying = true;
+            updatePlayPauseButton();
+            renderPlaylist();
+        });
+        audio.addEventListener('pause', () => {
+            isPlaying = false;
+            updatePlayPauseButton();
+            renderPlaylist();
+        });
+        // Tratar erros de carregamento de áudio (ex: arquivo não encontrado)
+        audio.addEventListener('error', (e) => {
+            console.error("Erro no áudio:", e);
+            // Tenta pular para a próxima
+            nextSong();
+        });
+
+        // Filtros
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.getAttribute('data-period');
+                applyFilter();
+                // Reseta o índice para 0 e para a reprodução atual se necessário
+                if (filteredPlaylist.length > 0) {
+                    currentIndex = 0;
+                    // Opcional: não interrompe a música atual se ela ainda estiver no filtro
+                    const currentSongId = filteredPlaylist[currentIndex]?.id;
+                    const currentlyPlaying = fullPlaylist.find(s => s.src === audio.src);
+                    if (currentlyPlaying && filteredPlaylist.some(s => s.id === currentlyPlaying.id)) {
+                        // Mantém a mesma música
+                        currentIndex = filteredPlaylist.findIndex(s => s.id === currentlyPlaying.id);
+                    } else {
+                        // Muda para a primeira música do filtro
+                        playSongAtIndex(0);
+                    }
+                } else {
+                    // Se filtro vazio, limpa exibição
+                    currentTitleSpan.textContent = "Nenhuma música";
+                    currentArtistSpan.textContent = "-";
+                    if (audio.src) audio.pause();
+                    isPlaying = false;
+                    updatePlayPauseButton();
+                }
+            });
+        });
+
+        // Inicialização
+        function init() {
+            applyFilter(); // já aplica filtro "todos" e renderiza
+            // Não toca automaticamente para não violar políticas de autoplay
+            // Prepara o player com a primeira música mas não reproduz
+            if (filteredPlaylist.length) {
+                const first = filteredPlaylist[0];
+                currentTitleSpan.textContent = first.title;
+                currentArtistSpan.textContent = first.artist;
+                audio.src = first.src;
+                currentIndex = 0;
+            }
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            nextBtn.addEventListener('click', nextSong);
+            prevBtn.addEventListener('click', prevSong);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>
